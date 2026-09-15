@@ -41,13 +41,17 @@ export async function downloadSong(
             let errorOutput = "";
 
             child.stdout.on("data", (data: Buffer) => {
-                console.log(data.toString("utf-8"));
+                if (verbose) {
+                    console.log(data.toString("utf-8"));
+                }
             });
 
             child.stderr.on("data", (data: Buffer) => {
                 const errorStr = data.toString("utf-8");
                 errorOutput += errorStr;
-                console.error(`[yt-dlp stderr]: ${errorStr}`);
+                if (verbose) {
+                    console.error(`[yt-dlp stderr]: ${errorStr}`);
+                }
             });
 
             child.on("close", (code) => {

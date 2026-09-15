@@ -104,6 +104,15 @@ there's also different flags you can use
 
 -   status: show all your local music and their diffs to the youtube ones.
 
+### `set-path` command 
+
+-   set-path: set the path where you want to store your music.
+> the default is `HOME/ytsync_Music`
+```bash 
+node ./dist/index.js set-path /path/to/your/music
+```
+then your music will be downloaded at `/path/to/your/music/ytsync_Music/`
+
 ## What does `sync` do ?
 
 -   when you sync a playlist it downloads that playlist to `HOME/ytsync_Music/<NameOfPlaylist>`
@@ -113,7 +122,7 @@ there's also different flags you can use
 -   visually it look like this:
 
 ```txt
-HOME/ytsync_Music/
+<your_path>/ytsync_Music/
 └── Playlist Name/
     ├── Song1.mp3
     ├── Song2.mp3
