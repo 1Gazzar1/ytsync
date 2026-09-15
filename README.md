@@ -65,6 +65,8 @@ npm run build
 
 8. Finally Add your Gmail accounts you want to use the CLI tool with in the [`Audience`](https://console.cloud.google.com/auth/audience) Tab as **Test Users**
 
+9. (Optional) You Should "Publish" your app in the  [`Audience`](https://console.cloud.google.com/auth/audience) Tab ( you need to fill stuff in [`Branding`](https://console.cloud.google.com/auth/branding) Tab first ), That way your app is in "In Production" state so Google will give longer lasting refresh tokens, this way you don't have to sign in every week or so.  
+
 ## Using the App
 
 ### `init` command
