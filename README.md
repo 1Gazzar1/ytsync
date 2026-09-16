@@ -65,6 +65,8 @@ npm run build
 
 8. Finally Add your Gmail accounts you want to use the CLI tool with in the [`Audience`](https://console.cloud.google.com/auth/audience) Tab as **Test Users**
 
+9. (Optional) You Should "Publish" your app in the  [`Audience`](https://console.cloud.google.com/auth/audience) Tab ( you need to fill stuff in [`Branding`](https://console.cloud.google.com/auth/branding) Tab first ), That way your app is in "In Production" state so Google will give longer lasting refresh tokens, this way you don't have to sign in every week or so.  
+
 ## Using the App
 
 ### `init` command
@@ -104,6 +106,15 @@ there's also different flags you can use
 
 -   status: show all your local music and their diffs to the youtube ones.
 
+### `set-path` command 
+
+-   set-path: set the path where you want to store your music.
+> the default is `HOME/ytsync_Music`
+```bash 
+node ./dist/index.js set-path /path/to/your/music
+```
+then your music will be downloaded at `/path/to/your/music/ytsync_Music/`
+
 ## What does `sync` do ?
 
 -   when you sync a playlist it downloads that playlist to `HOME/ytsync_Music/<NameOfPlaylist>`
@@ -113,7 +124,7 @@ there's also different flags you can use
 -   visually it look like this:
 
 ```txt
-HOME/ytsync_Music/
+<your_path>/ytsync_Music/
 └── Playlist Name/
     ├── Song1.mp3
     ├── Song2.mp3

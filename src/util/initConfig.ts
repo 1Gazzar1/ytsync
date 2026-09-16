@@ -25,19 +25,19 @@ export async function modifyConfig(config: Partial<Config>) {
     await fs.writeFile(CONFIG_FILE, JSON.stringify(newFile, null, 2));
 }
 
-export async function readConfig() {
+export async function readConfig(): Promise<Config> {
     await ensureConfig();
 
     const raw = await fs.readFile(CONFIG_FILE, "utf8");
 
     if (!raw.trim()) {
         const defaultConfig = {
+            default_path: "",
             CLIENT_ID: "",
             CLIENT_SECRET: "",
         };
         await fs.writeFile(CONFIG_FILE, JSON.stringify(defaultConfig, null, 2));
         return defaultConfig;
     }
-
-    return JSON.parse(raw);
+    return JSON.parse(raw) as Config;
 }

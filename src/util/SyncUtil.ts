@@ -4,7 +4,7 @@ import path from "node:path";
 import { youtube_v3 } from "googleapis";
 import { getVideoInfos } from "@/util/Youtube.js";
 import type { SongName } from "@/types/SongName.js";
-import { HOME } from "@/util/initConfig.js";
+import { HOME, readConfig } from "@/util/initConfig.js";
 import { DownloadOption } from "@/types/Flags.js";
 import {
     createStatusFile,
@@ -15,7 +15,12 @@ import { diffPlaylists } from "@/commands/statusCommand.js";
 import { sanitizeString } from "@/util/sanitizeString.js";
 
 const DIR_NAME = "ytsync_Music";
-export const MUSIC_DIR = path.join(HOME, DIR_NAME);
+const config = await readConfig();
+let _dirPath = HOME;
+if (config.default_path) {
+    _dirPath = config.default_path;
+}
+export const MUSIC_DIR = path.join(_dirPath, DIR_NAME);
 
 export async function ensureMusicDirectory() {
     try {
@@ -44,7 +49,7 @@ export async function processPlaylist(
     playlistId: string,
     p: string,
     options: DownloadOption,
-    localVidIdsObj?: vidIdsType[]
+    localVidIdsObj?: vidIdsType[],
 ) {
     const vidInfos = await getVideoInfos(service, playlistId);
     let vidIdsThatActuallySucceeded: vidIdsType[] = [];
@@ -69,7 +74,7 @@ export async function processPlaylist(
                 alreadyHas === 0 ? "(new playlist)" : ""
             }\n\t⬇️  Would Download: ${
                 vidsToBeDownloadedInfo.length
-            }\n\t🗑️  Would Delete: ${removed.length}`
+            }\n\t🗑️  Would Delete: ${removed.length}`,
         );
         if (added.length > 0) {
             console.log("🎵 New songs:");
@@ -83,7 +88,7 @@ export async function processPlaylist(
                 console.log(
                     `\t${idx + 1}. ${
                         localVidIdsObj.find((v) => v.id === id)?.title
-                    } ❌`
+                    } ❌`,
                 );
             });
         }
@@ -106,7 +111,7 @@ export async function processPlaylist(
         console.log(
             `🔃 No. ${i + 1} of ${
                 vidsToBeDownloadedInfo.length
-            } - Downloading: ${songName.title}`
+            } - Downloading: ${songName.title}`,
         );
 
         //error handling if yt-dlp crashes and ruins everything.
@@ -150,7 +155,7 @@ export async function processPlaylist(
         playlistId,
         // local + vids that succeed - vids removed
         vidIds: [...localVidIdsObj, ...vidIdsThatActuallySucceeded].filter(
-            (obj) => !removed.includes(obj.id)
+            (obj) => !removed.includes(obj.id),
         ),
     };
 

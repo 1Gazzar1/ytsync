@@ -5,12 +5,12 @@ export type StatusFileType = { playlistId: string; vidIds: vidIdsType[] };
 export type vidIdsType = { id: string; title: string };
 
 export async function readStatusFile(
-    directoryPath: string
+    directoryPath: string,
 ): Promise<StatusFileType> {
     let returns: StatusFileType;
     try {
         const buffer = await fs.readFile(
-            path.join(directoryPath, "status.json")
+            path.join(directoryPath, "status.json"),
         );
         const txt = buffer.toString();
         returns = JSON.parse(txt);
@@ -23,7 +23,7 @@ export async function readStatusFile(
 
 export async function createStatusFile(
     directoryPath: string,
-    file: StatusFileType
+    file: StatusFileType,
 ) {
     const json = JSON.stringify(file, null, 2);
     const p = path.join(directoryPath, "status.json");
