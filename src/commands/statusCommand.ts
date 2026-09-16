@@ -34,7 +34,7 @@ export async function statusCommand(...args: any[]) {
 
     // get the remote playlist ids
     const remotePlaylists = (await getFormattedPlaylists(service)).filter(
-        (pl) => localPlaylistIds.includes(pl.id)
+        (pl) => localPlaylistIds.includes(pl.id),
     );
     // parallel requests
     const remotePlaylistIds = await Promise.all(
@@ -42,50 +42,54 @@ export async function statusCommand(...args: any[]) {
             const vidIds = await getVideoInfos(service, pl.id);
 
             const lst: vidIdsType[] = [];
-            vidIds.forEach((k, v) => {
-                lst.push({ id: k, title: sanitizeString(v) });
-            });
+            // fucking javascript and its weird apis, why the fuck would Map.forEach would order it (value,key) and not (key,value)
+            for (const [id, title] of vidIds) {
+                lst.push({
+                    id,
+                    title: sanitizeString(title),
+                });
+            }
             return { playlistId: pl.id, vidIds: lst };
-        })
+        }),
     );
 
     // then compare both and get the difference.
-    for (let i = 0; i < localPlaylistInfo.length; i++) {
-        const localPlaylist = localPlaylistInfo[i];
+    for (const localPlaylist of localPlaylistInfo) {
         const playlistId = localPlaylist.playlistId;
 
         const remotePlaylist = remotePlaylistIds.find(
-            (pl) => pl.playlistId === playlistId
+            (pl) => pl.playlistId === playlistId,
         );
         if (!remotePlaylist)
             throw new Error(
-                "i think you changed a playlist name or something, make sure remote and local have the same name"
+                "i think you changed a playlist name or something, make sure remote and local have the same name",
             );
 
         const { added, removed, sameCount } = diffPlaylists(
             localPlaylist.vidIds.map((v) => v.id),
-            remotePlaylist.vidIds.map((v) => v.id)
+            remotePlaylist.vidIds.map((v) => v.id),
         );
 
         const chosenOne = remotePlaylists.find(
-            (pl) => pl.id === remotePlaylist.playlistId
+            (pl) => pl.id === remotePlaylist.playlistId,
         );
         if (sameCount) {
-            console.log(`'${chosenOne?.title}' is Up to Date! 😇\n`);
+            console.log(`- '${chosenOne?.title}' is Up to Date! 😇`);
         } else {
             if (added.length) {
                 console.log(
-                    `🔃 There's ${added.length} songs in '${chosenOne?.title}' that need updating.\n`
+                    `- 🔃 There's ${added.length} songs in '${chosenOne?.title}' that need updating.`,
                 );
             }
             //edge cases bruh.
             if (removed.length) {
                 // user is trolling fr.
                 console.log(
-                    `Your local playlist(${chosenOne?.title}) is ahead of youtube's lol.\n`
+                    `- 🗑️  You removed/moved ${removed.length} from '${chosenOne?.title}'!`,
                 );
             }
         }
+        console.log("----------------------------------------------");
     }
 }
 export function diffPlaylists(local: string[], remote: string[]) {

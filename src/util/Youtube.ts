@@ -6,7 +6,7 @@ export async function getVideoInfos(
     service: youtube_v3.Youtube,
     playlistId: string,
 ) {
-    let allItems = [];
+    let allItems: VidInfo[] = [];
     let _nextPageToken: string | undefined | null;
     /* returns a hash map (vidId , vidTitle) */
     do {
