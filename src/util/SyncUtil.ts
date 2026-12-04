@@ -144,8 +144,10 @@ export async function processPlaylist(
     // delete it locally too.
 
     for (const id of removed) {
-        const songTitle = localVidIdsObj.find((v) => v.id === id)?.title;
-        const _p = path.join(p, songTitle!);
+        const _songTitle = localVidIdsObj.find((v) => v.id === id)?.title;
+        if (!_songTitle) continue;
+        const songTitle = sanitizeString(_songTitle); // sanitizeString first so it matches actual name in the os
+        const _p = path.join(p, songTitle);
         await fs.rm(_p);
         console.log(`🗑️  Deleted ${songTitle}`);
     }
